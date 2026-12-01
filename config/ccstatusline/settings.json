@@ -3,19 +3,25 @@
   "lines": [
     [
       {
-        "id": "e30094ce-7c0a-4ca0-9efc-f7ba4086b58f",
-        "type": "git-branch"
-      },
-      {
-        "id": "ab58f1ae-b143-4740-b630-9ff0a49af4e1",
-        "type": "separator"
-      },
-      {
-        "id": "20688edf-8e0a-44dc-8fdd-9aa6c3c3924a",
-        "type": "git-ahead-behind"
+        "id": "48264f40-c78a-4514-827d-1971afff8572",
+        "type": "context-length",
+        "rawValue": true
       },
       {
         "id": "c11e4eec-47a7-4c3d-b873-4a05c267ccb2",
+        "type": "separator"
+      },
+      {
+        "id": "e19411e1-261b-429b-80c0-f444ffe2ad67",
+        "type": "context-percentage-usable",
+        "rawValue": true,
+        "metadata": {
+          "display": "slider-only",
+          "inverse": "false"
+        }
+      },
+      {
+        "id": "788466b2-62a1-42ad-aa17-93f1ceab9004",
         "type": "separator"
       },
       {
@@ -33,26 +39,8 @@
         "rawValue": true
       },
       {
-        "id": "788466b2-62a1-42ad-aa17-93f1ceab9004",
-        "type": "separator"
-      },
-      {
-        "id": "48264f40-c78a-4514-827d-1971afff8572",
-        "type": "context-length",
-        "rawValue": true
-      },
-      {
         "id": "373d3391-e9d4-4246-9366-faaf6a9eec9b",
         "type": "separator"
-      },
-      {
-        "id": "e19411e1-261b-429b-80c0-f444ffe2ad67",
-        "type": "context-percentage-usable",
-        "metadata": {
-          "display": "slider-only",
-          "inverse": "false"
-        },
-        "rawValue": true
       }
     ],
     [
@@ -86,10 +74,30 @@
         }
       }
     ],
-    []
+    [
+      {
+        "id": "f94bfb99-90d2-4bdc-b575-7734a507d6b7",
+        "type": "current-working-dir",
+        "rawValue": true
+      },
+      {
+        "id": "87d3516b-6725-426f-95d7-98c76f3e2b86",
+        "type": "separator"
+      },
+      {
+        "id": "3fe03be4-cdff-4a3d-81bf-3c0020ced80c",
+        "type": "git-branch"
+      },
+      {
+        "id": "d38b084f-4a79-4de4-aade-34aeea7d0398",
+        "type": "separator"
+      },
+      {
+        "id": "d0fe677f-9e14-40d0-b30c-51a950f403ee",
+        "type": "git-changes"
+      }
+    ]
   ],
-  "flexMode": "full-minus-40",
-  "compactThreshold": 60,
   "colorLevel": 2,
   "defaultPaddingSide": "both",
   "inheritSeparatorColors": false,
