@@ -16,104 +16,9 @@
             "command": "~/.claude/hooks/confirm-push-to-main.sh"
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUseFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -123,22 +28,11 @@
           }
         ]
       }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/wocc-activity.py\" 2>/dev/null || true",
-            "timeout": 5
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
     "type": "command",
-    "command": "f=\"$HOME/.claude/hooks/wocc-statusline.py\"; if [ -f \"$f\" ]; then python3 \"$f\"; else ccstatusline; fi",
+    "command": "ccstatusline",
     "padding": 0,
     "refreshInterval": 10
   },
@@ -167,5 +61,6 @@
   "tui": "fullscreen",
   "theme": "auto",
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "skipWorkflowUsageWarning": true
 }
