@@ -5,7 +5,6 @@
 #   config/* -> ~/.config/*
 #   home/*   -> ~/*
 #   profiles/<name>/ -> ~/.config/dotfiles/profile  (git and zsh load it on top of the base)
-#   profiles/<name>/herdr-core.toml -> ~/.config/herdr-core/config.toml  (if the profile has one)
 #
 # Two modes:
 #   symlink (default)  links back to this repo — edits show up in git right away.
@@ -27,7 +26,6 @@
 #   XDG_CONFIG_HOME     target for config/ (default: ~/.config)
 #   DOTFILES_MODE       copy|symlink — same as --copy / default
 #   DOTFILES_PROFILE    same as --profile
-#   WOCC_DIR            World of Codecraft clone to link scripts from (default: ../world-of-codecraft)
 #
 set -euo pipefail
 
@@ -36,7 +34,6 @@ CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 XDG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_DIR="$CLAUDE_HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 STATE_DIR="$XDG_HOME/dotfiles"
-WOCC_DIR="${WOCC_DIR:-$(dirname "$DOTFILES_DIR")/world-of-codecraft}"
 
 MODE="${DOTFILES_MODE:-symlink}"
 PROFILE="${DOTFILES_PROFILE:-}"
@@ -95,14 +92,6 @@ clear_dest() {
   fi
 }
 
-# Apps that write their own state here get a real folder, so that state stays out of the repo.
-REAL_DIRS=("$XDG_HOME/herdr-app")
-keeps_real_dir() {
-  local dir
-  for dir in "${REAL_DIRS[@]}"; do [ "$1" = "$dir" ] && return 0; done
-  return 1
-}
-
 install_symlink() {
   local src="$1" dest="$2" child
 
@@ -114,8 +103,7 @@ install_symlink() {
   # A real directory already at the target keeps entries this repo does not
   # carry (e.g. ~/.claude/skills/synced), so link its children one level down
   # instead of replacing the directory itself.
-  if [ -d "$src" ] && [ ! -L "$dest" ] && { [ -d "$dest" ] || keeps_real_dir "$dest"; }; then
-    [ -d "$dest" ] || { log "mkdir     $dest"; run mkdir -p "$dest"; }
+  if [ -d "$src" ] && [ ! -L "$dest" ] && [ -d "$dest" ]; then
     shopt -s nullglob dotglob
     for child in "$src"/*; do
       case "$(basename "$child")" in
@@ -191,24 +179,6 @@ install_tree "$DOTFILES_DIR/claude" "$CLAUDE_HOME"
 install_tree "$DOTFILES_DIR/config" "$XDG_HOME"
 install_tree "$DOTFILES_DIR/home" "$HOME"
 
-# Links World of Codecraft's Claude Code scripts from its clone, because that repo owns them.
-install_wocc() {
-  local src_dir="$WOCC_DIR/integrations/claude-code" name
-  if [ ! -d "$src_dir" ]; then
-    log "skip      World of Codecraft scripts (no clone at $WOCC_DIR; set WOCC_DIR)"
-    return
-  fi
-  for name in wocc-activity.py wocc-statusline.py; do
-    if [ "$MODE" = copy ]; then
-      install_copy "$src_dir/$name" "$CLAUDE_HOME/hooks/$name"
-    else
-      install_symlink "$src_dir/$name" "$CLAUDE_HOME/hooks/$name"
-    fi
-  done
-}
-
-install_wocc
-
 # Install the chosen profile and save its name so later runs reuse it.
 install_profile() {
   if [ -z "$PROFILE" ]; then
@@ -223,15 +193,6 @@ install_profile() {
     install_copy "$src" "$dest"
   else
     install_symlink "$src" "$dest"
-  fi
-  # herdr-core reads only its own config path, so a profile's herdr-core.toml goes there.
-  if [ -f "$src/herdr-core.toml" ]; then
-    run mkdir -p "$XDG_HOME/herdr-core"
-    if [ "$MODE" = copy ]; then
-      install_copy "$src/herdr-core.toml" "$XDG_HOME/herdr-core/config.toml"
-    else
-      install_symlink "$src/herdr-core.toml" "$XDG_HOME/herdr-core/config.toml"
-    fi
   fi
   if [ "$(cat "$STATE_DIR/profile-name" 2>/dev/null)" != "$PROFILE" ]; then
     log "save      $STATE_DIR/profile-name = $PROFILE"
