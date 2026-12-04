@@ -35,7 +35,14 @@ Profile choice for a container lives on the host, in a VS Code profile's setting
 `settings.json` has no include, VS Code rewrites it, it is JSONC, and Settings Sync already manages it.
 One per-machine setting does not justify tracking it.
 
+## Second Claude Code account per repo path
+
+Decided 2026-12-04.
+Claude Code keeps one login per config dir, so a second account needs a second `CLAUDE_CONFIG_DIR`.
+A zsh `chpwd` hook sets it from a path list in the profile, because zsh already sources the profile and direnv would add a tool and an untracked `.envrc` per repo.
+The same paths get the personal git identity through `includeIf` in the profile's `gitconfig`.
+The untracked `~/.gitconfig` must not set `user.email`, or it overrides `includeIf`.
+
 ## Deferred
 
 - tmux joins profiles through `source-file -q` once it needs per-machine values.
-- `includeIf "gitdir:~/work/"` picks the git identity per repo, if work and personal repos share a machine.

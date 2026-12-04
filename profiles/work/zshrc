@@ -1,1 +1,4 @@
 # Shell settings for work machines; .zshrc sources this before ~/.zshrc.local.
+
+# Repos that use the personal Claude Code login; keep in sync with includeIf in gitconfig.
+CLAUDE_PERSONAL_PATHS=("$HOME/Documents/root-gekon/git/hub/aperture")
