@@ -55,6 +55,24 @@ source_first "${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/profile/zshrc"
 # Machine-local settings and secrets, kept out of the repo.
 [ -r "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
+# Claude Code account
+## Under a path in CLAUDE_PERSONAL_PATHS, Claude Code uses its own config dir, so those repos run on a second login.
+if (( ${#CLAUDE_PERSONAL_PATHS} )); then
+  _claude_account() {
+    local p
+    for p in "${CLAUDE_PERSONAL_PATHS[@]}"; do
+      if [[ "$PWD/" == "${p%/}/"* ]]; then
+        export CLAUDE_CONFIG_DIR="${CLAUDE_PERSONAL_DIR:-$HOME/.claude-personal}"
+        return
+      fi
+    done
+    unset CLAUDE_CONFIG_DIR
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook chpwd _claude_account
+  _claude_account
+fi
+
 # Starship
 ## Loads after .zshrc.local so a local prompt theme (e.g. oh-my-zsh) does not replace it.
 command -v starship >/dev/null && eval "$(starship init zsh)"
