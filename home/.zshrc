@@ -36,6 +36,15 @@ source_first \
   "$BREW/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
   /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
   /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+## Alt+Right accepts the suggestion up to the next path segment or word
+autosuggest-accept-segment() {
+  local WORDCHARS=${WORDCHARS//\//}
+  zle .forward-word
+}
+zle -N autosuggest-accept-segment
+ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS+=(autosuggest-accept-segment)
+bindkey '^[[1;3C' autosuggest-accept-segment  # Alt+Right as an xterm sequence
+bindkey '^[f' autosuggest-accept-segment      # Alt+Right as Meta-f
 
 # pnpm
 if [[ "$OSTYPE" == darwin* ]]; then
