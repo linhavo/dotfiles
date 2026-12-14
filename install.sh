@@ -92,23 +92,50 @@ clear_dest() {
   fi
 }
 
-install_symlink() {
-  local src="$1" dest="$2" child
+# Skip placeholders and anything .gitignore lists, such as caches Claude Code writes.
+skip_entry() {
+  case "$(basename "$1")" in
+    .gitkeep|.DS_Store) return 0 ;;
+  esac
+  git -C "$DOTFILES_DIR" check-ignore -q "$1" 2>/dev/null
+}
 
-  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+# Claude Code also writes into these folders (e.g. skills/synced), so they stay real folders.
+MERGE_DIRS=("$DOTFILES_DIR/claude/skills")
+
+is_merge_dir() {
+  local dir
+  for dir in "${MERGE_DIRS[@]}"; do
+    [ "$1" = "$dir" ] && return 0
+  done
+  return 1
+}
+
+install_symlink() {
+  local src="$1" dest="$2" child merge=0
+
+  if is_merge_dir "$src"; then
+    merge=1
+    # A link to the repo folder sends Claude Code's files into the repo; it holds no data, so remove it.
+    if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+      log "unlink    $dest"
+      run rm "$dest"
+    elif [ -L "$dest" ] || { [ -e "$dest" ] && [ ! -d "$dest" ]; }; then
+      clear_dest "$dest"
+    fi
+    run mkdir -p "$dest"
+  elif [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
     log "ok        $dest (already linked)"
     return
   fi
 
-  # A real directory already at the target keeps entries this repo does not
-  # carry (e.g. ~/.claude/skills/synced), so link its children one level down
+  # A real directory at the target keeps entries this repo does not carry
+  # (e.g. ~/.claude/skills/synced), so link its children one level down
   # instead of replacing the directory itself.
-  if [ -d "$src" ] && [ ! -L "$dest" ] && [ -d "$dest" ]; then
+  if [ -d "$src" ] && { [ "$merge" -eq 1 ] || { [ ! -L "$dest" ] && [ -d "$dest" ]; }; }; then
     shopt -s nullglob dotglob
     for child in "$src"/*; do
-      case "$(basename "$child")" in
-        .gitkeep|.DS_Store) continue ;;
-      esac
+      skip_entry "$child" && continue
       install_symlink "$child" "$dest/$(basename "$child")"
     done
     shopt -u nullglob dotglob
@@ -163,9 +190,7 @@ install_tree() {
   shopt -s nullglob dotglob
   for entry in "$src_root"/*; do
     name="$(basename "$entry")"
-    case "$name" in
-      .gitkeep|.DS_Store) continue ;;
-    esac
+    skip_entry "$entry" && continue
     if [ "$MODE" = copy ]; then
       install_copy "$entry" "$dest_root/$name"
     else

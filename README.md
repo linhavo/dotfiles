@@ -74,7 +74,9 @@ Two modes:
 Both are idempotent and safe to re-run, including switching between modes.
 Both merge into existing directories rather than clobbering them, so entries
 already in `~/.claude/skills` that this repo does not carry (e.g. the
-Claude Code-managed `synced/`) are left alone.
+Claude Code-managed `synced/`) are left alone. `skills` is always a real
+folder with linked children, so Claude Code never writes into the repo.
+Entries `.gitignore` lists are never installed.
 
 Anything replaced is moved to `~/.claude/dotfiles-backup/<timestamp>/<original path>`
 unless `--force` is passed, for every target — e.g. `~/.zshrc` goes to `~/.claude/dotfiles-backup/<timestamp>/Users/<you>/.zshrc`.
