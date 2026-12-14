@@ -3,3 +3,8 @@
 [user]
 	name = Vojta Linha
 	email = vojta.linha@stdio.cz
+
+# Personal repos commit with the personal identity; keep in sync with CLAUDE_PERSONAL_PATHS in zshrc.
+# The relative path resolves through the profile symlink, so it works in symlink mode only.
+[includeIf "gitdir:~/Documents/root-gekon/git/hub/aperture/"]
+	path = ../personal/gitconfig

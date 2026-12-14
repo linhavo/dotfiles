@@ -96,6 +96,22 @@ Untracked `~/.gitconfig` and `~/.zshrc.local` load last, so they override the pr
 3. `container`, when it detects a container.
 
 Without any of these, it installs no profile.
+
+### Claude Code accounts
+
+A machine can run some repos on a second Claude Code login, e.g. personal repos on a work laptop.
+
+- The profile's `zshrc` lists those repos in `CLAUDE_PERSONAL_PATHS`.
+- Inside a listed path, `.zshrc` exports `CLAUDE_CONFIG_DIR=~/.claude-personal` (override with `CLAUDE_PERSONAL_DIR`). Elsewhere, it unsets it.
+- The profile's `gitconfig` gives the same repos the personal identity through `includeIf "gitdir:…"`. Keep both lists in sync.
+
+Set up the second config dir once:
+
+1. Run `CLAUDE_CONFIG_DIR=~/.claude-personal ./bootstrap.sh`. It links `claude/` there and installs the plugins.
+2. Open a new shell and `cd` into a listed repo.
+3. Start `claude` and run `/login` with the second account.
+
+`~/.claude-personal` gets its own login, plugins, history and project memory; the linked config stays shared.
 The reasons behind this layout are in [docs/decisions.md](docs/decisions.md).
 
 ### Devcontainers
