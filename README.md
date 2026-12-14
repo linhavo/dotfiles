@@ -12,7 +12,7 @@ claude/           # installed into ~/.claude
   commands/       # slash commands
   hooks/          # hook scripts
   output-styles/  # output styles
-  skills/         # skills (card, handoff)
+  skills/         # skills (card, handoff, mentor)
 config/           # installed into ~/.config
   ccstatusline/   # status line layout
   ghostty/        # Ghostty terminal config (config.ghostty)
