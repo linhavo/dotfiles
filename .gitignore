@@ -6,3 +6,6 @@ config/git/hooks/post-commit
 config/git/hooks/post-merge
 config/git/hooks/pre-push
 
+
+# Claude Code downloads account skills here; each machine syncs its own copy.
+claude/skills/synced/
