@@ -15,3 +15,9 @@
 - Prefer bullets and conclusions over narrated traces; prose paragraphs ≤6 sentences.
 - Steps are numbered imperatives, one action each. One term per concept, no synonyms. No filler or restating the question; state uncertainty once, plainly.
 - Code, identifiers, and error messages stay verbatim. Rationale and tradeoffs may use longer sentences.
+
+## Machine profile
+
+The profile's `CLAUDE.md` loads here; a profile without one adds nothing.
+
+@~/.config/dotfiles/profile/CLAUDE.md

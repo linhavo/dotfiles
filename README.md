@@ -86,6 +86,8 @@ unless `--force` is passed, for every target — e.g. `~/.zshrc` goes to `~/.cla
 A profile holds only what differs per machine; it loads on top of the shared config.
 Git loads `profiles/<name>/gitconfig` through `[include]`, and `.zshrc` sources `profiles/<name>/zshrc`.
 Untracked `~/.gitconfig` and `~/.zshrc.local` load last, so they override the profile.
+Claude Code loads `profiles/<name>/CLAUDE.md` through an `@` import at the end of `claude/CLAUDE.md`.
+A profile without a `CLAUDE.md` adds no instructions.
 
 ```sh
 ./install.sh --profile work   # pick once; later runs reuse the saved choice
@@ -98,6 +100,21 @@ Untracked `~/.gitconfig` and `~/.zshrc.local` load last, so they override the pr
 3. `container`, when it detects a container.
 
 Without any of these, it installs no profile.
+
+### Work instructions for Claude Code
+
+`profiles/work/CLAUDE.md` describes the Product Owner role in DataGeo and the rules for its private Google Doc.
+The doc link stays out of this public repo, in the untracked `~/.claude/work.local.md`:
+
+```sh
+cat > ~/.claude/work.local.md <<'MD'
+- "PO DataGeo" doc: https://docs.google.com/document/d/<id>/edit
+MD
+```
+
+Claude Code reads the doc through the Google Docs connector of the claude.ai account it is logged in with.
+Run `/mcp` in Claude Code to check that the connector is there.
+Run `/context all` to check that both files load under **Memory files**.
 
 ### Claude Code accounts
 
