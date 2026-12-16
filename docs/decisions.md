@@ -46,11 +46,9 @@ The untracked `~/.gitconfig` must not set `user.email`, or it overrides `include
 ## Profile instructions for Claude Code through an `@` import
 
 Decided 2026-12-16.
-`claude/CLAUDE.md` ends with `@~/.config/dotfiles/profile/CLAUDE.md`, so a profile adds Claude Code instructions like it adds git and zsh settings.
-User-level imports load without an approval dialog.
-Private values, such as a document link, go in an untracked `~/.claude/*.local.md` that the profile file imports, because this repo is public.
-The second config dir (`~/.claude-personal`) loads the same shared file, so personal repos on a work laptop also see the work instructions.
-Its claude.ai account has no work connectors, and the untracked file lives only in `~/.claude`, so the doc stays unreachable there.
+The shared `CLAUDE.md` imports the profile's, reusing the profile link instead of a per-profile copy.
+Private values go in an untracked `~/.claude/*.local.md`, because this repo is public.
+`~/.claude-personal` loads the work file too, but has no work connectors or doc link.
 
 ## Deferred
 

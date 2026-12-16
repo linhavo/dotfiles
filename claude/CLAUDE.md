@@ -18,6 +18,4 @@
 
 ## Machine profile
 
-The profile's `CLAUDE.md` loads here; a profile without one adds nothing.
-
 @~/.config/dotfiles/profile/CLAUDE.md
