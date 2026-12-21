@@ -11,7 +11,7 @@
 
 ## Writing style (explanations, docs, commits, PRs)
 
-- ASD-STE100 rules, not its dictionary: one fact or instruction per sentence; procedural ≤20 words, descriptive ≤25; active voice with a named actor; conditions before actions.
+- ASD-STE100 rules, not its dictionary: procedural text is one instruction per sentence, ≤20 words, conditions before actions. Descriptive text keeps one topic per sentence (≤25 words) but links related facts with connectives (because, so, which); vary sentence length. Active voice with a named actor.
 - Prefer bullets and conclusions over narrated traces; prose paragraphs ≤6 sentences.
 - Steps are numbered imperatives, one action each. One term per concept, no synonyms. No filler or restating the question; state uncertainty once, plainly.
 - Code, identifiers, and error messages stay verbatim. Rationale and tradeoffs may use longer sentences.
