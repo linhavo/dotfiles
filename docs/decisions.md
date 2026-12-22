@@ -43,6 +43,13 @@ A zsh `chpwd` hook sets it from a path list in the profile, because zsh already 
 The same paths get the personal git identity through `includeIf` in the profile's `gitconfig`.
 The untracked `~/.gitconfig` must not set `user.email`, or it overrides `includeIf`.
 
+## Work-account worker is a script inside its skill
+
+Decided 2026-12-22.
+Subagents share their session's login, so work on the other account needs a separate `claude` process.
+The script lives in `claude/skills/claude-work/`, because only the skill calls it and the installer already links skills.
+`home/.local/bin` would put it on `PATH`, but on a machine without `~/.local` the installer would link that whole folder into this repo.
+
 ## Deferred
 
 - tmux joins profiles through `source-file -q` once it needs per-machine values.

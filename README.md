@@ -12,7 +12,7 @@ claude/           # installed into ~/.claude
   commands/       # slash commands
   hooks/          # hook scripts
   output-styles/  # output styles
-  skills/         # skills (card, handoff, mentor)
+  skills/         # skills (card, claude-work, handoff, mentor)
 config/           # installed into ~/.config
   ccstatusline/   # status line layout
   ghostty/        # Ghostty terminal config (config.ghostty)
@@ -114,6 +114,10 @@ Set up the second config dir once:
 3. Start `claude` and run `/login` with the second account.
 
 `~/.claude-personal` gets its own login, plugins, history and project memory; the linked config stays shared.
+
+A personal session can hand heavy work to the work account through the `claude-work` skill.
+It starts a headless `claude -p` without `CLAUDE_CONFIG_DIR`, and the personal session reviews the result.
+
 The reasons behind this layout are in [docs/decisions.md](docs/decisions.md).
 
 ### Devcontainers
