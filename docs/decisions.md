@@ -43,6 +43,13 @@ A zsh `chpwd` hook sets it from a path list in the profile, because zsh already 
 The same paths get the personal git identity through `includeIf` in the profile's `gitconfig`.
 The untracked `~/.gitconfig` must not set `user.email`, or it overrides `includeIf`.
 
+## Profile instructions for Claude Code through an `@` import
+
+Decided 2026-12-16.
+The shared `CLAUDE.md` imports the profile's, reusing the profile link instead of a per-profile copy.
+Private values go in an untracked `~/.claude/*.local.md`, because this repo is public.
+`~/.claude-personal` loads the work file too, but has no work connectors or doc link.
+
 ## Work-account worker is a script inside its skill
 
 Decided 2026-12-22.
