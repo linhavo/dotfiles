@@ -50,6 +50,13 @@ The shared `CLAUDE.md` imports the profile's, reusing the profile link instead o
 Private values go in an untracked `~/.claude/*.local.md`, because this repo is public.
 `~/.claude-personal` loads the work file too, but has no work connectors or doc link.
 
+## Work-account worker is a script inside its skill
+
+Decided 2026-12-22.
+Subagents share their session's login, so work on the other account needs a separate `claude` process.
+The script lives in `claude/skills/claude-work/`, because only the skill calls it and the installer already links skills.
+`home/.local/bin` would put it on `PATH`, but on a machine without `~/.local` the installer would link that whole folder into this repo.
+
 ## Deferred
 
 - tmux joins profiles through `source-file -q` once it needs per-machine values.

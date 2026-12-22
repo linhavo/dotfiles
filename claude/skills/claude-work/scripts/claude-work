@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# Run a headless Claude Code worker on the default (work) login from a session on the second login.
+# Usage: claude-work <prompt-file> [claude options, e.g. --agent implementer or --resume <id>]
+# Prints JSON: session_id, is_error, permission_denials, result.
+set -euo pipefail
+
+die() { echo "claude-work: $*" >&2; exit 2; }
+
+[ "$#" -ge 1 ] && [ -r "$1" ] || die "usage: claude-work <prompt-file> [claude options]"
+[ -z "${CLAUDE_WORK_WORKER:-}" ] || die "already inside a worker; do the task here"
+[ -n "${CLAUDE_CONFIG_DIR:-}" ] || die "this session already uses the default login; use a subagent"
+
+prompt="$1"
+shift
+
+# Nobody can answer prompts in a headless run, so anything that would ask is denied and reported.
+env -u CLAUDE_CONFIG_DIR CLAUDE_WORK_WORKER=1 \
+  claude -p --model opus --effort high --permission-prompts none --output-format json "$@" < "$prompt" \
+  | jq '{session_id, is_error, permission_denials, result}'
